@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aleixdonat: real-time visual effects for Unity</title>
+<meta name="description" content="Portfolio of aleixdonat. Procedural real-time visual effects for Unity and the Universal Render Pipeline.">
+<meta property="og:title" content="aleixdonat: real-time visual effects for Unity">
+<meta property="og:description" content="Procedural real-time visual effects for Unity and the Universal Render Pipeline.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/social.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="#top">aleixdonat</a>
+  <nav aria-label="Page">
+    <a href="#nexus">NEXUS</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap intro">
+    <h1>Real-time visual effects for Unity</h1>
+    <p>I make energy, magic and impact effects for games, with textures and meshes generated from code. Pick an effect to watch it.</p>
+  </section>
+
+  <section class="viewer" aria-label="Effect viewer">
+    <div class="stage">
+      <video id="player" src="clips/20.mp4" poster="img/20.jpg" muted playsinline controls preload="metadata"></video>
+      <div class="caption">
+        <p id="current" aria-live="polite">Ultimate Nexus Explosion</p>
+        <button id="toggle" type="button" hidden>Pause</button>
+      </div>
+    </div>
+
+    <div class="effects" id="effects" hidden>
+      <div><h2>Energy</h2><ul>
+        <li><button type="button" data-n="01" data-c="#5cc8ff">Nexus Core</button></li>
+        <li><button type="button" data-n="04" data-c="#7fd4f5">Charge Orb</button></li>
+        <li><button type="button" data-n="05" data-c="#5fe0b4">Aegis Shell</button></li>
+        <li><button type="button" data-n="06" data-c="#b49cff">Arc Conduit</button></li>
+      </ul></div>
+      <div><h2>Projectiles</h2><ul>
+        <li><button type="button" data-n="07" data-c="#62c6ff">Plasma Bolt</button></li>
+        <li><button type="button" data-n="08" data-c="#e07bff">Void Lance</button></li>
+        <li><button type="button" data-n="09" data-c="#ff86c3">Prism Volley</button></li>
+        <li><button type="button" data-n="10" data-c="#5fe39a">Seeker Orbs</button></li>
+      </ul></div>
+      <div><h2>Impacts</h2><ul>
+        <li><button type="button" data-n="11" data-c="#8fc4ff">Plasma Impact</button></li>
+        <li><button type="button" data-n="12" data-c="#e585ff">Void Impact</button></li>
+        <li><button type="button" data-n="13" data-c="#ff8560">Ground Slam</button></li>
+        <li><button type="button" data-n="14" data-c="#8fe3f0">Prism Detonation</button></li>
+      </ul></div>
+      <div><h2>Spatial</h2><ul>
+        <li><button type="button" data-n="03" data-c="#a987ff">Void Reaction</button></li>
+        <li><button type="button" data-n="15" data-c="#b07cff">Rift Portal</button></li>
+        <li><button type="button" data-n="16" data-c="#8e8cff">Gravity Well</button></li>
+        <li><button type="button" data-n="17" data-c="#a5dcf5">Phase Blink</button></li>
+      </ul></div>
+      <div><h2>Special</h2><ul>
+        <li><button type="button" data-n="02" data-c="#ff7fae">Reality Fracture</button></li>
+        <li><button type="button" data-n="18" data-c="#f2a663">Chrono Stasis</button></li>
+        <li><button type="button" data-n="19" data-c="#62e6a4">Resonance Cascade</button></li>
+        <li><button type="button" data-n="20" data-c="#62d9f5">Ultimate Nexus Explosion</button></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="wrap split" id="nexus">
+    <h2>NEXUS</h2>
+    <div>
+      <p class="lead">NEXUS is my first pack: the 20 effects above, built as one system.</p>
+      <p>Each effect plays in phases, from a build-up through the impact to a slow fade. They all share the same controls, so a game can change colour, size, speed or intensity while an effect is running.</p>
+      <dl>
+        <div><dt>Engine</dt><dd>Made for Unity 6 with the Universal Render Pipeline</dd></div>
+        <div><dt>Control</dt><dd>One C# controller per effect, with events for charging, releasing and hits</dd></div>
+        <div><dt>Performance</dt><dd>Built-in pooling and three quality levels</dd></div>
+        <div><dt>Included</dt><dd>Demo scene, manual and full source code</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap split" id="about">
+    <h2>About</h2>
+    <div>
+      <p class="lead">I'm an independent developer working on effects for action and fantasy games.</p>
+      <p>I build with AI assistance for code, texture scripts and documentation, and I direct and review the result. The textures come from code, not from an image generator. The clips on this page were recorded in the engine.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>© 2026 aleixdonat. Unity is a trademark of Unity Technologies. This site is not affiliated with or endorsed by Unity Technologies.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

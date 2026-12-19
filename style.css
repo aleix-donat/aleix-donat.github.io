@@ -1,0 +1,72 @@
+/* The page colour matches the black of the footage, so the video has no visible edge. */
+:root {
+  --bg: #000;
+  --text: #e9ecf3;
+  --muted: #a0a7b6;
+  --line: #232733;
+  --fx: #62d9f5; /* follows the selected effect */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.wrap, .viewer { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+h1, h2, p, ul, dl, dd { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--fx); outline-offset: 3px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; }
+.top a { display: inline-block; padding-block: .6rem; text-decoration: none; }
+.name { font-weight: 600; font-size: 1.15rem; }
+nav { display: flex; gap: 1.75rem; color: var(--muted); }
+.top a:hover { color: var(--fx); }
+
+.intro { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2rem); }
+h1 { max-width: 16ch; font-size: clamp(2.3rem, 5.6vw, 4.25rem); line-height: 1.05; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.intro p { max-width: 54ch; margin-top: 1.1rem; color: var(--muted); }
+
+.stage video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4rem; }
+#current { line-height: 1.25; font-size: 1.2rem; font-weight: 600; color: var(--fx); }
+#toggle {
+  min-height: 2.75rem; min-width: 5.5rem; padding: 0 1rem; font: inherit; color: var(--text);
+  background: none; border: 1px solid #697084; border-radius: 4px; cursor: pointer;
+}
+#toggle:hover { border-color: var(--fx); }
+
+.effects { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.effects[hidden], #toggle[hidden] { display: none; }
+.effects h2 { font-size: 1rem; font-weight: 400; color: var(--muted); margin-bottom: .35rem; }
+.effects ul { list-style: none; padding: 0; }
+.effects button {
+  width: 100%; min-height: 2.5rem; padding: .4rem 0; font: inherit; line-height: 1.3; text-align: left;
+  color: var(--text); background: none; border: 0; cursor: pointer;
+}
+.effects button:hover { color: var(--c, var(--fx)); }
+.effects button[aria-pressed="true"] { color: var(--c, var(--fx)); font-weight: 600; text-decoration: underline; text-underline-offset: .35em; }
+
+.split { display: grid; grid-template-columns: 1fr 2.4fr; gap: 1.5rem 3rem; margin-top: clamp(4rem, 9vw, 7rem); scroll-margin-top: 2rem; }
+.split > h2 { font-size: 1.9rem; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
+.split p { max-width: 62ch; color: var(--muted); }
+.split .lead { font-size: 1.35rem; line-height: 1.4; color: var(--text); margin-bottom: 1rem; max-width: 46ch; }
+dl { margin-top: 2rem; }
+dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-block: .8rem; border-top: 1px solid var(--line); }
+dt { color: var(--muted); }
+
+footer { margin-top: clamp(4rem, 9vw, 7rem); padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 60rem) { .effects { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 44rem) {
+  .viewer { width: 100%; }
+  .caption, .effects { margin-inline: 1.25rem; }
+  .effects { grid-template-columns: 1fr 1fr; }
+  .effects button { min-height: 2.75rem; }
+  .split { grid-template-columns: 1fr; }
+  dl div { grid-template-columns: 1fr; gap: .1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
